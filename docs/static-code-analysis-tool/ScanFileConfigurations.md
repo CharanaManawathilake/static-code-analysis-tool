@@ -115,6 +115,13 @@ Define the rules to exclude in the analysis:
 exclude = ["ballerina:1", "ballerina/io:2"]
 ```
 
+To include or exclude every rule of a provider, give the provider followed by `:*`, such as `exampleOrg/examplePluginName:*` for every rule of an analyzer, or `ballerina:*` for every core rule. `ballerina:*` does not name the rules of analyzers of the `ballerina` organization, such as `ballerina/io:2`. The same form can be given to `--include-rules` and `--exclude-rules`.
+
+```toml
+[rule]
+exclude = ["exampleOrg/examplePluginName:*"]
+```
+
 Rules can be either included or excluded, not both: a `[rule]` table that sets both stops the scan with an error that gives its location, and so does using `--include-rules` together with `--exclude-rules`.
 
 Each command-line option adds its rules to its own setting for that run: `--include-rules` adds to `include`, and `--exclude-rules` adds to `exclude`. For example, with `exclude = ["ballerina:1"]` in `Scan.toml`, `--exclude-rules=ballerina:2` excludes both `ballerina:1` and `ballerina:2`. Since rules cannot be included and excluded at the same time, an option that conflicts with the other setting in `Scan.toml` stops the scan as a usage error (exit code `2`): with `exclude = ["ballerina:1"]` in `Scan.toml`, `--include-rules=ballerina:2` is an error.

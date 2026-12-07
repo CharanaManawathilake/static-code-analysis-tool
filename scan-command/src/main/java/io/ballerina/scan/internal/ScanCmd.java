@@ -961,7 +961,7 @@ public class ScanCmd implements BLauncherCmd {
         List<String> unavailableRules = quoted(Stream.concat(workspaceFile.getRulesToInclude().stream(),
                         workspaceFile.getRulesToExclude().stream())
                 .map(ScanTomlFile.RuleToFilter::id)
-                .filter(ruleId -> !packageRuleIds.contains(ruleId))
+                .filter(ruleId -> !RuleSelection.matchesAnyRule(ruleId, packageRuleIds))
                 .distinct()
                 .toList());
         if (unavailableRules.isEmpty()) {
@@ -1131,7 +1131,7 @@ public class ScanCmd implements BLauncherCmd {
             return;
         }
         List<String> unknownRules = quoted(Stream.concat(includeRules.stream(), excludeRules.stream())
-                .filter(ruleId -> !allRuleIds.contains(ruleId))
+                .filter(ruleId -> !RuleSelection.matchesAnyRule(ruleId, allRuleIds))
                 .filter(ruleId -> !coreRulesOnly || ruleId.startsWith(BALLERINA_RULE_PREFIX))
                 .distinct()
                 .toList());

@@ -4,6 +4,12 @@ All notable changes to the Ballerina scan tool are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each release states the Ballerina distribution it is built against. Releases for older distributions are maintained on the `support/*` branches, which keep their own changelog.
 
+## [Unreleased]
+
+### Added
+
+- A provider followed by `:*` in `include` or `exclude` of the `[rule]` table of `Scan.toml`, or in `--include-rules` or `--exclude-rules`, names every rule of that provider, such as `exclude = ["exampleOrg/examplePluginName:*"]` for every rule of an analyzer, or `ballerina:*` for every core rule. Such an entry is an unknown rule when no rule of the provider is available. ([#19](https://github.com/ballerina-platform/static-code-analysis-tool/issues/19))
+
 ## [0.14.0] - 2026-11-17
 
 Built against Ballerina 2201.13.2.
